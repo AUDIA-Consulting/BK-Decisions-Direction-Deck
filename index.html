@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Decisions and Direction · Working Session | Baker Katz</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bk-dark: #1a1a2e;
+    --bk-darker: #0f0f1e;
+    --bk-blue: #9fc5e8;
+    --bk-blue-bright: #d4eaff;
+    --bk-gold: #c9a227;
+    --bk-gold-bright: #f0d35a;
+    --bk-green: #5ed44b;
+    --bk-red: #e05555;
+    --bk-white: #f8f9fa;
+    --bk-text: #e0e0e0;
+    --bk-muted: #8a8a9a;
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-serif: 'Instrument Serif', Georgia, serif;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; font-size:20px; }
+  body {
+    font-family:var(--font-sans); background:var(--bk-darker); color:var(--bk-text);
+    line-height:1.6; text-wrap:pretty; -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4 { text-wrap:balance; }
+  p,li { text-wrap:pretty; }
+
+  /* DECK SCROLLER */
+  .deck { height:100vh; overflow-y:scroll; scroll-snap-type:y mandatory; scroll-behavior:smooth; }
+  .slide {
+    height:100vh; scroll-snap-align:start; scroll-snap-stop:always;
+    display:flex; flex-direction:column; justify-content:center;
+    padding:6vh 8vw; position:relative; overflow:hidden;
+  }
+  .slide-inner { max-width:1180px; width:100%; margin:0 auto; }
+
+  /* SHARED TYPE */
+  .eyebrow {
+    font-size:.8rem; font-weight:600; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--bk-blue); margin-bottom:1.6rem; display:block;
+  }
+  .eyebrow.gold { color:var(--bk-gold-bright); }
+  h1 { font-family:var(--font-serif); font-weight:400; font-size:clamp(2.8rem,6.5vw,5.4rem); line-height:1.05; color:#fff; letter-spacing:-0.01em; }
+  h1 em { font-style:italic; color:var(--bk-blue); }
+  h2 { font-family:var(--font-serif); font-weight:400; font-size:clamp(2.2rem,4.8vw,3.7rem); line-height:1.1; color:#fff; letter-spacing:-0.01em; }
+  h2 em { font-style:italic; color:var(--bk-blue); }
+  .lede { font-size:clamp(1.05rem,1.7vw,1.45rem); color:var(--bk-muted); max-width:760px; margin-top:1.6rem; line-height:1.55; }
+  .lede strong { color:var(--bk-text); font-weight:600; }
+  .kicker { font-size:1.05rem; color:var(--bk-blue); margin-bottom:1rem; font-weight:500; }
+
+  /* TITLE SLIDE */
+  .title-slide { background:linear-gradient(160deg, #14142a 0%, var(--bk-darker) 70%); }
+  .brandline { font-weight:700; letter-spacing:.04em; color:#fff; font-size:1.05rem; margin-bottom:2.4rem; }
+  .brandline span { color:var(--bk-blue); }
+  .title-meta { margin-top:3rem; color:var(--bk-muted); font-size:1rem; line-height:1.9; }
+  .title-meta strong { color:#fff; font-weight:600; }
+
+  /* QUOTE */
+  .quote { font-family:var(--font-serif); font-style:italic; font-size:clamp(1.6rem,3.2vw,2.6rem); line-height:1.35; color:var(--bk-blue-bright); max-width:900px; }
+  .quote-attr { margin-top:1.8rem; font-size:1rem; color:var(--bk-muted); font-style:normal; }
+
+  /* BIG STAT (S.T.A.R.) */
+  .star-slide { text-align:center; align-items:center; }
+  .star-slide .slide-inner { text-align:center; }
+  .big-stat { font-family:var(--font-serif); font-size:clamp(7rem,22vw,18rem); line-height:.9; color:var(--bk-gold-bright); letter-spacing:-0.03em; }
+  .big-stat-sub { font-size:clamp(1.1rem,2vw,1.6rem); color:var(--bk-text); max-width:760px; margin:1.8rem auto 0; line-height:1.5; }
+  .big-stat-note { font-size:.95rem; color:var(--bk-muted); margin-top:1.4rem; max-width:680px; margin-left:auto; margin-right:auto; }
+
+  /* COLUMNS */
+  .cols { display:grid; gap:1.6rem; margin-top:2.6rem; }
+  .cols.three { grid-template-columns:repeat(3,1fr); }
+  .cols.two { grid-template-columns:repeat(2,1fr); }
+  .col {
+    background:rgba(159,197,232,0.05); border:1px solid rgba(159,197,232,0.14);
+    border-radius:14px; padding:1.8rem 1.6rem;
+  }
+  .col.gold { background:rgba(201,162,39,0.06); border-color:rgba(201,162,39,0.22); }
+  .col .col-tag { font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--bk-blue); margin-bottom:.7rem; }
+  .col.gold .col-tag { color:var(--bk-gold-bright); }
+  .col h3 { font-size:1.25rem; color:#fff; font-weight:600; margin-bottom:.5rem; }
+  .col p { font-size:.92rem; color:var(--bk-muted); line-height:1.5; }
+
+  /* TIMELINE */
+  .timeline { display:grid; grid-template-columns:repeat(4,1fr); gap:1.2rem; margin-top:2.6rem; }
+  .tl-step { border-top:2px solid rgba(201,162,39,0.4); padding-top:1rem; }
+  .tl-when { font-size:.78rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--bk-gold-bright); margin-bottom:.5rem; }
+  .tl-what { font-size:.95rem; color:var(--bk-text); line-height:1.45; }
+
+  /* DECISION SCOREBOARD */
+  .score { display:grid; grid-template-columns:repeat(4,1fr); gap:1.4rem; margin-top:2.6rem; }
+  .score.score-3 { grid-template-columns:repeat(3,1fr); max-width:840px; }
+  .score.score-2 { grid-template-columns:repeat(2,1fr); max-width:560px; }
+  .score-cell { text-align:center; padding:1.6rem 1rem; border-radius:14px; background:rgba(159,197,232,0.04); border:1px solid rgba(159,197,232,0.12); }
+  .score-num { font-family:var(--font-serif); font-size:3.4rem; line-height:1; color:var(--bk-blue); }
+  .score-lbl { font-size:.82rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--bk-muted); margin-top:.6rem; }
+  .score-cell.resolved .score-num { color:var(--bk-green); }
+  .score-cell.gold .score-num { color:var(--bk-gold-bright); }
+
+  /* TWO BIG NUMBERS (math) */
+  .math-two { display:grid; grid-template-columns:1fr 1fr; gap:2.5rem; margin-top:2.6rem; align-items:start; }
+  .math-cell .m-num { font-family:var(--font-serif); font-size:clamp(3.4rem,7vw,5.6rem); line-height:1; color:var(--bk-gold-bright); letter-spacing:-0.02em; }
+  .math-cell.blue .m-num { color:var(--bk-blue); }
+  .math-cell .m-lbl { font-size:1rem; color:var(--bk-text); margin-top:.8rem; line-height:1.5; max-width:440px; }
+
+  /* DECISION LIST (today) */
+  .decide-list { margin-top:1.8rem; display:flex; flex-direction:column; gap:.85rem; }
+  .decide-row { display:grid; grid-template-columns:auto 1fr; gap:1.5rem; align-items:baseline; padding-bottom:.8rem; border-bottom:1px solid rgba(159,197,232,0.12); }
+  .decide-row:last-child { border-bottom:none; }
+  .decide-num { font-family:var(--font-serif); font-size:2.4rem; color:var(--bk-gold-bright); line-height:1; }
+  .decide-body h3 { font-size:1.2rem; color:#fff; font-weight:600; margin-bottom:.25rem; }
+  .decide-body p { font-size:.9rem; color:var(--bk-muted); line-height:1.45; }
+
+  /* SIMPLE BULLET ROWS */
+  .rows { margin-top:2.4rem; display:flex; flex-direction:column; gap:1.1rem; max-width:880px; }
+  .row-line { display:flex; gap:1rem; align-items:baseline; }
+  .row-line .dot { width:9px; height:9px; border-radius:50%; background:var(--bk-blue); flex-shrink:0; transform:translateY(.5rem); }
+  .row-line.gold .dot { background:var(--bk-gold-bright); }
+  .row-line p { font-size:1.05rem; color:var(--bk-text); line-height:1.5; }
+  .row-line p strong { color:#fff; }
+
+  /* PATH D HIGHLIGHT */
+  .path-d { margin-top:2.4rem; padding:1.8rem 2rem; border-radius:14px; background:rgba(94,212,75,0.07); border:1px solid rgba(94,212,75,0.3); border-left:4px solid var(--bk-green); max-width:880px; }
+  .path-d .pd-tag { font-size:.74rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--bk-green); margin-bottom:.5rem; }
+  .path-d h3 { font-size:1.4rem; color:#fff; font-weight:600; margin-bottom:.5rem; }
+  .path-d p { font-size:.98rem; color:var(--bk-text); line-height:1.55; }
+  .path-d p strong { color:var(--bk-green); }
+
+  /* CLOSE SLIDE */
+  .close-slide { background:linear-gradient(160deg, #14142a 0%, var(--bk-darker) 70%); }
+  .close-foot { margin-top:3.5rem; font-size:.92rem; color:var(--bk-muted); line-height:1.7; }
+  .close-foot strong { color:var(--bk-text); font-weight:600; }
+
+  /* CHROME: progress bar + counter + hint (presentation aids) */
+  .progress { position:fixed; top:0; left:0; height:3px; background:var(--bk-gold-bright); width:0; z-index:50; transition:width .3s ease; }
+  .counter { position:fixed; bottom:1.4rem; right:1.8rem; font-size:.78rem; letter-spacing:.1em; color:var(--bk-muted); z-index:50; font-variant-numeric:tabular-nums; }
+  .counter b { color:var(--bk-blue); font-weight:600; }
+  .hint { position:fixed; bottom:1.4rem; left:1.8rem; font-size:.74rem; letter-spacing:.06em; color:var(--bk-muted); z-index:50; opacity:.8; }
+  .navdot-wrap { position:fixed; top:50%; right:1.2rem; transform:translateY(-50%); display:flex; flex-direction:column; gap:.55rem; z-index:50; }
+  .navdot { width:8px; height:8px; border-radius:50%; background:rgba(159,197,232,0.25); border:none; cursor:pointer; padding:0; transition:all .2s; }
+  .navdot.active { background:var(--bk-gold-bright); transform:scale(1.35); }
+
+  @media (max-width:820px) {
+    .cols.three, .cols.two, .timeline, .score, .math-two { grid-template-columns:1fr 1fr; }
+    .slide { padding:6vh 6vw; }
+    .navdot-wrap { display:none; }
+  }
+  @media (max-width:520px) {
+    .cols.three, .timeline, .score, .math-two { grid-template-columns:1fr; }
+    .decide-row { grid-template-columns:1fr; gap:.4rem; }
+  }
+  @media print {
+    .deck { height:auto; overflow:visible; }
+    .slide { height:100vh; page-break-after:always; }
+    .progress, .counter, .hint, .navdot-wrap { display:none; }
+  }
+  .col.rec { background:rgba(94,212,75,0.07); border-color:rgba(94,212,75,0.3); border-left:4px solid var(--bk-green); }
+  .col.rec .col-tag { color:var(--bk-green); }
+  .ref-list { margin-top:2rem; display:flex; flex-direction:column; max-width:1060px; }
+  .ref-item { display:grid; grid-template-columns:auto 1fr auto; gap:1.1rem; align-items:center; padding:.42rem 0; border-bottom:1px solid rgba(159,197,232,0.12); }
+  .ref-item .ref-n { font-family:var(--font-serif); font-size:1.7rem; color:var(--bk-gold-bright); line-height:1; }
+  .ref-item .ref-t { font-size:.95rem; color:var(--bk-text); line-height:1.35; }
+  .ref-status { font-size:.64rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; padding:.28rem .7rem; border-radius:100px; white-space:nowrap; }
+  .ref-status.resolved { color:var(--bk-green); background:rgba(94,212,75,0.12); border:1px solid rgba(94,212,75,0.3); }
+  .ref-status.reframed { color:var(--bk-blue); background:rgba(159,197,232,0.12); border:1px solid rgba(159,197,232,0.3); }
+  .ref-status.reassigned { color:var(--bk-gold-bright); background:rgba(201,162,39,0.15); border:1px solid rgba(201,162,39,0.3); }
+  .ref-status.deferred { color:var(--bk-muted); background:rgba(138,138,154,0.12); border:1px solid rgba(138,138,154,0.3); }
+  .ref-a { display:block; font-size:.78rem; font-weight:500; margin-top:.2rem; }
+  .ref-a.resolved { color:var(--bk-green); }
+  .ref-a.reframed { color:var(--bk-blue); }
+  .ref-a.reassigned { color:var(--bk-gold-bright); }
+  .ref-a.deferred { color:var(--bk-muted); }
+  .score-cell.deferred .score-num { color:var(--bk-muted); }
+  .lede.tight { margin-top:1rem; }
+  .agenda-note { margin-top:1.4rem; font-size:.95rem; color:var(--bk-muted); }
+  .agenda-note strong { color:var(--bk-gold-bright); font-weight:600; }
+  /* THROUGHLINE CHAIN */
+  .chain { margin-top:1.6rem; display:flex; flex-direction:column; gap:0; max-width:940px; border-left:2px solid rgba(159,197,232,0.25); padding-left:1.7rem; }
+  .chain-step { display:grid; grid-template-columns:auto 1fr; gap:1.1rem; align-items:baseline; padding:.55rem 0; }
+  .chain-step .cs-n { font-family:var(--font-serif); font-size:1.9rem; color:var(--bk-blue); line-height:1; }
+  .chain-step h3 { font-size:1.08rem; color:#fff; font-weight:600; margin-bottom:.15rem; }
+  .chain-step p { font-size:.88rem; color:var(--bk-muted); line-height:1.4; }
+  .foundation { margin-top:1.2rem; padding:1rem 1.4rem; border-radius:12px; background:rgba(201,162,39,0.07); border:1px solid rgba(201,162,39,0.25); font-size:.92rem; color:var(--bk-text); line-height:1.5; max-width:960px; }
+  .foundation strong { color:var(--bk-gold-bright); font-weight:600; }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<div class="counter"><b id="cur">01</b> / <span id="total">13</span></div>
+<div class="hint">Use arrow keys to advance</div>
+<div class="navdot-wrap" id="navdots"></div>
+
+<div class="deck" id="deck">
+
+  <!-- 1 · TITLE -->
+  <section class="slide title-slide">
+    <div class="slide-inner">
+      <div class="brandline">AUDIA <span>·</span> Baker Katz</div>
+      <span class="eyebrow">Business Development · Working Session</span>
+      <h1>Decisions and<br><em>Direction</em></h1>
+      <div class="title-meta">
+        Monday, June 8, 2026 · 10:00 AM to 2:00 PM · In person at Baker Katz<br>
+        For <strong>Jason Baker</strong>, <strong>Kenneth Katz</strong>, and <strong>Ben Brown</strong><br>
+        Prepared by <strong>Brian Audia</strong> · AUDIA Consulting
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · SIX CONVERSATIONS -->
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="eyebrow">The Work Since April 22</span>
+      <h2>Six conversations brought us <em>here</em>.</h2>
+      <p class="lede">From the joint goal we set on April 22, getting business development on track with an acquisition strategy everyone agrees on, the work has gone to building the foundation that decision rests on. Today turns that foundation into a plan.</p>
+      <div class="rows">
+        <div class="row-line"><span class="dot"></span><p><strong>May 12 and 14.</strong> The math validated and the underwriting reframe surfaced. Kenneth and Jason named the role they want to play.</p></div>
+        <div class="row-line"><span class="dot"></span><p><strong>May 22 and 24.</strong> Technology and personnel direction. The two-hire concept, and Kenneth's deepest articulation of personal vision.</p></div>
+        <div class="row-line"><span class="dot"></span><p><strong>May 27 and June 3.</strong> Ben in the room. The four-path PlazAmericas framework, the HEB anchor, and Ben's bandwidth diagnosis.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · THE REFRAME -->
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="eyebrow gold">The Reframe</span>
+      <h2>Initially an acquisition-strategy problem.<br>It is now primarily a <em>role architecture</em> decision to build off of.</h2>
+      <p class="lede">Get the role architecture right and the acquisition strategy falls out of it. Get the strategy right without the architecture and the firm is back at this same conversation in eighteen months. <strong>The seven original decisions are now sub-decisions inside this one frame.</strong></p>
+    </div>
+  </section>
+
+  <!-- 4 · THE BANDWIDTH WALL (Ben) -->
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="eyebrow">What Is · The Binding Constraint</span>
+      <h2>The constraint is not capital.<br>It is <em>bandwidth</em>.</h2>
+      <p class="quote" style="margin-top:1.8rem;">"I'm just trying to get through the day not further behind than where I started."</p>
+      <div class="quote-attr">Ben Brown, June 3, naming the biggest thing holding the firm back</div>
+    </div>
+  </section>
+
+  <!-- 5 · S.T.A.R. MOMENT (Kenneth + opportunity cost) -->
+  <section class="slide star-slide">
+    <div class="slide-inner">
+      <span class="eyebrow gold">What Is · The Cost of the Status Quo</span>
+      <div class="big-stat">50 to 60%</div>
+      <p class="big-stat-sub">of Kenneth's time and mental energy, consumed today by a single 850,000 SF enclosed mall in the thick of the HEB lease cycle.</p>
+      <p class="big-stat-note">The real cost is opportunity: that is Kenneth's attention off the newer, bigger strategies, the mentoring, and the leadership the firm needs to build and grow the team. A temporary intensification, but a real cost while it lasts.</p>
+    </div>
+  </section>
+
+  <!-- 6 · AND NOT ONLY KENNETH (Jason) -->
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="eyebrow">What Is · And Not Only Kenneth</span>
+      <h2>Free Jason's attention, <em>too</em>.</h2>
+      <p class="lede">The same logic applies to Jason. The aim is to get him out of the work he does not need to be carrying, so his mind is free for the newer, bigger strategies, the mentoring, and the leadership that build and grow the team. The reframe puts both principals on the investment committee, not in the daily weeds.</p>
+    </div>
+  </section>
+
+  <!-- 7 · THE SHAPE THAT FOLLOWS -->
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="eyebrow">What Could Be · The Shape That Follows</span>
+      <h2>Three seats, clearly drawn.</h2>
+      <div class="cols three">
+        <div class="col">
+          <div class="col-tag">Jason and Kenneth</div>
+          <h3>Managing Principals</h3>
+          <p>On the investment committee. Capital and relationships, not operator and guarantor. Personal capital shifts toward the LP seat.</p>
+        </div>
+        <div class="col">
+          <div class="col-tag">Ben</div>
+          <h3>Head of Operations</h3>
+          <p>With bench depth built beneath him to mitigate key-man risk. The killer who closes, freed from carrying the whole load alone.</p>
+        </div>
+        <div class="col gold">
+          <div class="col-tag">New Partner Hire</div>
+          <h3>Head of Investments</h3>
+          <p>Sources deals, brings institutional capital, owns the relationship list. The bridge from friends-and-family to scale.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THROUGHLINE · the dependency chain -->
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="eyebrow gold">The Throughline</span>
+      <h2>It all hangs on <em>one chain</em>.</h2>
+      <div class="chain">
+        <div class="chain-step"><span class="cs-n">1</span><div><h3>Role architecture</h3><p>The seats Jason and Kenneth have chosen for themselves and the team.</p></div></div>
+        <div class="chain-step"><span class="cs-n">2</span><div><h3>The acquisition strategy</h3><p>Documented, and derived directly from those seats.</p></div></div>
+        <div class="chain-step"><span class="cs-n">3</span><div><h3>Who does what</h3><p>Existing team plus the people we hire: roles, responsibilities, experience, culture fit, and Predictive Index profiles.</p></div></div>
+        <div class="chain-step"><span class="cs-n">4</span><div><h3>The capital to fund it</h3><p>How much we raise, who raises it, and by when.</p></div></div>
+      </div>
+      <div class="foundation"><strong>Technology and training underneath all of it.</strong> Predictive Index, a central repository for acquiring and updating intelligence and data, better use of the tools we already have, and AI tools and training.</div>
+    </div>
+  </section>
+
+  <!-- 8 · DECISION ZERO: PLAZAMERICAS -->
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="eyebrow gold">Decision Zero · PlazAmericas</span>
+      <h2>Four paths. The group is leaning to <em>Path D</em>.</h2>
+      <div class="path-d">
+        <div class="pd-tag">Path D · Group Leaning Here</div>
+        <h3>Outsourced operations, retain ownership</h3>
+        <p>A vendor like <strong>Boxer Properties</strong> takes security, facilities, housekeeping, maintenance, and day-to-day operations. Baker Katz keeps ownership, leasing, and redevelopment control. Reversible if it does not work.</p>
+      </div>
+      <div class="timeline">
+        <div class="tl-step"><div class="tl-when">End of next week</div><div class="tl-what">HEB lease signing target. Body done, final terms remain.</div></div>
+        <div class="tl-step"><div class="tl-when">Following 6 months</div><div class="tl-what">Conditional period; HEB termination rights active.</div></div>
+        <div class="tl-step"><div class="tl-when">~12 months</div><div class="tl-what">Baker Katz site work: demo, parking, utilities, ~10 acres.</div></div>
+        <div class="tl-step"><div class="tl-when">Summer 2028</div><div class="tl-what">HEB opens.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 · SEVEN DECISIONS REFERENCE -->
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="eyebrow">For Reference · The Original Seven</span>
+      <h2>The seven questions we set out to <em>answer</em>.</h2>
+      <div class="ref-list">
+        <div class="ref-item"><span class="ref-n">1</span><div class="ref-t">Capital structure: hold the status quo, or scale to institutional?<span class="ref-a resolved">Landed: hold now, scale with the new partner</span></div><span class="ref-status resolved">Resolved</span></div>
+        <div class="ref-item"><span class="ref-n">2</span><div class="ref-t">Underwriting gate: IRR or cash-on-cash?<span class="ref-a resolved">Landed: multi-metric, IRR capped at five years</span></div><span class="ref-status resolved">Resolved</span></div>
+        <div class="ref-item"><span class="ref-n">3</span><div class="ref-t">Can tenant-feedback screening be made formulaic?<span class="ref-a resolved">Landed: yes, define the fairway, but keep the art and our experience in it</span></div><span class="ref-status resolved">Resolved</span></div>
+        <div class="ref-item"><span class="ref-n">4</span><div class="ref-t">Do we need a formal sell-and-hold cadence?<span class="ref-a resolved">Landed: no, keep it informal by choice; a standing review is not worth the ROI</span></div><span class="ref-status resolved">Resolved</span></div>
+        <div class="ref-item"><span class="ref-n">5</span><div class="ref-t">The Top-20 relationship list: formal or informal?<span class="ref-a reassigned">Landed: the new partner owns it</span></div><span class="ref-status reassigned">Reassigned</span></div>
+        <div class="ref-item"><span class="ref-n">6</span><div class="ref-t">Technology spend: case-by-case, or a standing budget?<span class="ref-a resolved">Landed: a standing tech budget</span></div><span class="ref-status resolved">Resolved</span></div>
+        <div class="ref-item"><span class="ref-n">7</span><div class="ref-t">Do we need a centralized CRM?<span class="ref-a resolved">Landed: yes, invest in a CRM</span></div><span class="ref-status resolved">Resolved</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 · WHERE THE SEVEN LANDED -->
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="eyebrow">What Could Be · The Spine Is Set</span>
+      <h2>Where the seven decisions <em>landed</em>.</h2>
+      <div class="score score-2">
+        <div class="score-cell resolved"><div class="score-num">6</div><div class="score-lbl">Resolved</div></div>
+        <div class="score-cell gold"><div class="score-num">1</div><div class="score-lbl">Reassigned</div></div>
+      </div>
+      <p class="lede">Six resolved: capital structure, underwriting, the tenant-feedback "fairway" (keep the art), sell-and-hold (kept informal by choice), tech-spend posture, and the CRM. The Top-20 list reassigned to the new partner. <strong>The strategy no longer waits on these.</strong></p>
+    </div>
+  </section>
+
+  <!-- 11 · THE MATH FRAME -->
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="eyebrow gold">The Math Frame</span>
+      <h2>The goal needs roughly <em>$75M</em> of equity.</h2>
+      <div class="math-two">
+        <div class="math-cell">
+          <div class="m-num">~$75M</div>
+          <div class="m-lbl">Equity required for the three-year goal, per Kenneth's May 12 recalc at 60 to 65% leverage.</div>
+        </div>
+        <div class="math-cell blue">
+          <div class="m-num">~$55M</div>
+          <div class="m-lbl">New equity to raise beyond Fund V, through Fund VI, institutional capital, sidecar, and partner LP deployment.</div>
+        </div>
+      </div>
+      <p class="lede">Fund V leaves about $14.5M, deployable to roughly $20M with sidecar capital. The deal count flexes to the capital the firm can responsibly raise, not the other way around.</p>
+    </div>
+  </section>
+
+  <!-- 12 · THE TEAM: THREE OPTIONS, THE ANSWER IS BOTH -->
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="eyebrow">What Could Be · Building the Team</span>
+      <h2>The answer is almost certainly <em>both</em>.</h2>
+      <div class="cols three">
+        <div class="col">
+          <div class="col-tag">Option A</div>
+          <h3>New hires</h3>
+          <p>The hunter who sources deals and raises capital, and the farmer who executes the pipeline. Predictive Index on both. Kenneth has a candidate for the hunter seat. We need these, no question.</p>
+        </div>
+        <div class="col">
+          <div class="col-tag">Option B</div>
+          <h3>Internal reallocation</h3>
+          <p>Tighten Jason Lax's lane, expand Carrie into more management, and lean on other internal assets. Free capacity from the team already in place.</p>
+        </div>
+        <div class="col rec">
+          <div class="col-tag">Option C · Most Likely</div>
+          <h3>The combination</h3>
+          <p>Hire and reallocate. New seats for the work that needs new people, internal moves for the rest. This is more than likely exactly what needs to happen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 · TECHNOLOGY (examples to research; AI with training, fear-sensitive) -->
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="eyebrow">What Could Be · The Enablers</span>
+      <h2>The infrastructure to run it.</h2>
+      <p class="lede tight">Starting points to research together, not final picks. The goal is the right system for Baker Katz, chosen with you.</p>
+      <div class="cols three">
+        <div class="col">
+          <div class="col-tag">Relationship and Pipeline</div>
+          <h3>A real CRM</h3>
+          <p>One system to hold relationships and deals, in place before the new partner starts. Tools like Affinity and Dealpath are examples worth evaluating, not a final recommendation.</p>
+        </div>
+        <div class="col">
+          <div class="col-tag">Upfront Work</div>
+          <h3>AI tooling and training</h3>
+          <p>Start with the repeatable work that runs the business: lease abstracts, document review, screening, email. Paired with training, so the team learns it well. Steady help on the work you already do, focused on what is scalable and central to the firm.</p>
+        </div>
+        <div class="col">
+          <div class="col-tag">Force Multiplier</div>
+          <h3>Outsourced legal</h3>
+          <p>One option to consider: an attorney who learns the portfolio and works as an extension of the team, phased in over time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 · WHAT WE DECIDE TODAY (three question buckets) -->
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="eyebrow gold">What We Decide Today</span>
+      <h2>Four questions to work through.</h2>
+      <p class="agenda-note">As a part of this discussion, in the structured format Brian Audia will lead. <strong>PlazAmericas (Path D)</strong> leads, then these four.</p>
+      <div class="decide-list">
+        <div class="decide-row">
+          <div class="decide-num">A</div>
+          <div class="decide-body">
+            <h3>Personnel</h3>
+            <p>Who do we hire, and when? And do we reallocate internal resources alongside the new seat? If yes: who, why, and how?</p>
+          </div>
+        </div>
+        <div class="decide-row">
+          <div class="decide-num">B</div>
+          <div class="decide-body">
+            <h3>Clarity and culture</h3>
+            <p>How do we empower the team to make the decisions they are capable of, on the principles we have taught, rather than routing every call up to the principals? The respect runs deep; scaling means trusting them to decide.</p>
+          </div>
+        </div>
+        <div class="decide-row">
+          <div class="decide-num">C</div>
+          <div class="decide-body">
+            <h3>Technology</h3>
+            <p>How do we get more from the tools we already have, and where is the low-hanging fruit, especially a CRM and AI? What tools and training will we need? We need a plan.</p>
+          </div>
+        </div>
+        <div class="decide-row">
+          <div class="decide-num">D</div>
+          <div class="decide-body">
+            <h3>Capital</h3>
+            <p>How do we raise the new capital for the next fund, and by when? Roughly $55M of new equity beyond Fund V, with Fund VI structuring on a 6 to 8 month window.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 15 · CLOSE -->
+  <section class="slide close-slide">
+    <div class="slide-inner">
+      <span class="eyebrow">What We Leave With</span>
+      <h1>Job number one for a leader<br>is to provide <em>clarity</em>.</h1>
+      <p class="lede">That is what today produces: a named, dated, owned plan. Who does what, and by when. The acquisition strategy documented, the team and capital sequenced, and the operating cadence that turns all of this into work that gets done.</p>
+      <div class="close-foot">
+        <strong>AUDIA Consulting</strong> · Prepared for Jason Baker, Kenneth Katz, and Ben Brown
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  const deck = document.getElementById('deck');
+  const slides = Array.from(deck.querySelectorAll('.slide'));
+  const total = slides.length;
+  document.getElementById('total').textContent = String(total).padStart(2,'0');
+  const curEl = document.getElementById('cur');
+  const progress = document.getElementById('progress');
+
+  // build nav dots
+  const dotWrap = document.getElementById('navdots');
+  slides.forEach((s,i)=>{
+    const b=document.createElement('button');
+    b.className='navdot'; b.setAttribute('aria-label','Go to slide '+(i+1));
+    b.addEventListener('click',()=>slides[i].scrollIntoView({behavior:'smooth'}));
+    dotWrap.appendChild(b);
+  });
+  const dots = Array.from(dotWrap.children);
+
+  let current = 0;
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        current = slides.indexOf(e.target);
+        curEl.textContent = String(current+1).padStart(2,'0');
+        progress.style.width = (((current+1)/total)*100)+'%';
+        dots.forEach((d,i)=>d.classList.toggle('active', i===current));
+      }
+    });
+  }, { threshold:0.6 });
+  slides.forEach(s=>io.observe(s));
+
+  function go(dir){
+    const next = Math.min(total-1, Math.max(0, current+dir));
+    slides[next].scrollIntoView({behavior:'smooth'});
+  }
+  window.addEventListener('keydown',(e)=>{
+    if(['ArrowDown','ArrowRight','PageDown',' '].includes(e.key)){ e.preventDefault(); go(1); }
+    else if(['ArrowUp','ArrowLeft','PageUp'].includes(e.key)){ e.preventDefault(); go(-1); }
+    else if(e.key==='Home'){ e.preventDefault(); slides[0].scrollIntoView({behavior:'smooth'}); }
+    else if(e.key==='End'){ e.preventDefault(); slides[total-1].scrollIntoView({behavior:'smooth'}); }
+  });
+</script>
+
+</body>
+</html>
